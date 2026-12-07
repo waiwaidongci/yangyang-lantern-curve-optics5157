@@ -11,6 +11,19 @@ def number(value):
     return round(value, 6)
 
 
+def integer(value) -> int:
+    """Coerce a discrete tick (bool excluded) to int, rejecting fractional input."""
+    if isinstance(value, bool):
+        raise ValueError("Boolean is not a valid discrete tick.")
+    if isinstance(value, int):
+        return value
+    text = str(value).strip()
+    if not text:
+        raise ValueError("Empty value is not a valid integer.")
+    parsed = int(text)  # raises ValueError for non-integral strings
+    return parsed
+
+
 def matrix(rows, fields):
     return np.asarray([[row[field] for field in fields] for row in rows], dtype=float)
 
